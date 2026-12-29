@@ -342,7 +342,7 @@ PY
 
 {
     echo "== переменные окружения (значимые):"
-    for v in LOCAL_IP COLUMN_IPS MIRROR_URL SYNC_LOCAL SYNC_RETRIES SYNC_RETRY_DELAY UPSTREAM_TIMEOUT DNS_PORT HTTP_PORT HTTPS_PORT; do
+    for v in LOCAL_IP COLUMN_IPS MIRROR_URL CATALOG_URL CATALOG_EXTRA_URL SYNC_LOCAL SYNC_RETRIES SYNC_RETRY_DELAY UPSTREAM_TIMEOUT DNS_PORT HTTP_PORT HTTPS_PORT; do
         eval "val=\${$v:-}"
         [ -n "${val:-}" ] && echo "$v=$val"
     done

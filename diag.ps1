@@ -350,7 +350,7 @@ Save-Text "$Work\tree.txt" $tree
 
 $cfg = @()
 $cfg += "== переменные окружения (значимые):"
-foreach ($v in @("LOCAL_IP", "COLUMN_IPS", "MIRROR_URL", "SYNC_LOCAL", "SYNC_RETRIES", "SYNC_RETRY_DELAY", "UPSTREAM_TIMEOUT")) {
+foreach ($v in @("LOCAL_IP", "COLUMN_IPS", "MIRROR_URL", "CATALOG_URL", "CATALOG_EXTRA_URL", "SYNC_LOCAL", "SYNC_RETRIES", "SYNC_RETRY_DELAY", "UPSTREAM_TIMEOUT")) {
     $val = [Environment]::GetEnvironmentVariable($v)
     if ($val) { $cfg += "$v=$val" }
 }

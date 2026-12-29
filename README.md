@@ -128,7 +128,9 @@ adb shell id
 
 ## Прошивка: скачать нужную версию
 
-Скрипт качает прошивку с зеркала и кладёт её по платформе:
+Скрипт качает прошивку из архива `yse-firmware` (GitHub Releases: `index.json` +
+сборки), доп. каталога `iot-quasar-dataset` и проверенных сборок из
+`firmware/catalog.json`, и кладёт её по платформе:
 
 ```
 firmware/
@@ -143,8 +145,8 @@ firmware/
 запрос уходит в Яндекс.
 
 Старая плоская раскладка `firmware/<версия>.zip` тоже работает: если платформы в
-`manifest.json` нет, стенд спрашивает зеркало (`MIRROR_URL`), к какой платформе
-относится эта версия, и сверяет с `platform=` колонки.
+`manifest.json` нет, стенд спрашивает каталог (`CATALOG_URL` / `firmware/catalog.json`),
+к какой платформе относится эта версия, и сверяет с `platform=` колонки.
 
 ### Интерактивно (меню по цифрам)
 
@@ -157,7 +159,7 @@ Linux / macOS:
 ./install-firmware.sh
 ```
 
-Меню: сначала платформа (`1) bergamot … 15) yandexmicro …`), потом версия
+Меню: сначала платформа (из каталога), потом версия
 (сверху новые, проверенные помечены `<-- проверено (ADB работает)`).
 Enter = значение по умолчанию.
 
@@ -184,16 +186,21 @@ Enter = значение по умолчанию.
 | Windows | Linux / macOS |
 |---|---|
 | `.\install-firmware.ps1 -List` | `./install-firmware.sh --list` |
-| `.\install-firmware.ps1 -Mirror http://…:62891` | `./install-firmware.sh -p … -v …` с `MIRROR_URL=…` |
+| `.\install-firmware.ps1 -Mirror http://…` | `./install-firmware.sh -p … -v …` с `MIRROR_URL=…` (старое HTML-зеркало) |
+| `.\install-firmware.ps1 -Catalog <url>` | `./install-firmware.sh -p … -v …` с `CATALOG_URL=<url>` |
+| `.\install-firmware.ps1 -CatalogExtra <url>` | `./install-firmware.sh -p … -v …` с `CATALOG_EXTRA_URL=<url>` |
 
 Проверенные версии: `yandexmicro` → `0.369.1.46.4778262442.20261013.297`,
 `yandexmini` → `1.305.4.16.3237824040.20250721`,
-`yandexmini_2` → `0.369.1.46.4778262943.20261013.299` (откат с `0.372.1.13…` через factory-образ).
+`yandexmini_2` → `0.369.1.46.4778262943.20261013.299` (откат с `0.372.1.13…` через factory-образ),
+`cucumber` → `0.369.1.46.4778262955.20261013.160`.
+Все они лежат в архиве `Marker284/yse-firmware` (release `pool-2026`).
 Старые `.zip` удаляются **внутри
 папки этой платформы** (`firmware/<platform>/`), другие модели не затрагиваются.
 
-Если зеркало отдаёт обрезанный файл (типичный симптом — ~33 КБ вместо 60 МБ),
-установщик сам скачивает сборку с официального URL из `metadata.json` и сверяет `crc32`.
+Если источник отдаёт обрезанный файл (~33 КБ вместо 60 МБ) или не отвечает,
+установщик пробует следующий URL (архив `yse-firmware` → официальный CDN →
+зеркало сообщества) и сверяет `crc32`/`sha256` с каталогом.
 
 ### Раздача прошивки — автоматически по версии
 
@@ -263,7 +270,9 @@ opkg() { PATH="$OPT/bin:$OPT/sbin:$PATH" env -u LD_LIBRARY_PATH -u LD_PRELOAD "$
 | `BIND_IP` | `0.0.0.0` | слушать DNS, HTTP и HTTPS только на этом адресе, если порты `53`/`80`/`443` на других адресах ПК заняты (Pi-hole, Tailscale и т. п.); обычно тот же, что `LOCAL_IP` |
 | `COLUMN_IPS` | пусто | IP колонок через запятую, если автоопределение не сработало |
 | `SYNC_RETRIES` / `SYNC_RETRY_DELAY` | `3` / `2.5` | повторы при 429/5xx |
-| `MIRROR_URL` | `http://144.76.194.29:62891` | зеркало прошивок |
+| `CATALOG_URL` | `https://github.com/Marker284/yse-firmware/releases/download/pool-2026/index.json` | основной каталог прошивок (архив yse-firmware) |
+| `CATALOG_EXTRA_URL` | `https://huggingface.co/datasets/vypivshiy/iot-quasar-dataset/resolve/main/catalog.json` | доп. каталог (другие платформы/версии) |
+| `MIRROR_URL` | — | старое HTML-зеркало (`<platform>/<version>/update.zip`) |
 
 Флаг-файлы (создать пустой файл, потом перезапуск):
 
@@ -348,7 +357,7 @@ firmware/<platform>/                   прошивка (<версия>.zip) + m
 - **eQuasar** (исходный вектор): https://git.gay/iwakura/eQuasar
 - **babybreakfix**: https://github.com/qwikly3/babybreakfix
 - **YAM**: https://github.com/nyakokitsu/yam
-- Зеркало OTA: `http://144.76.194.29:62891/<platform>/<version>/update.zip`
+- Архив прошивок: `https://github.com/Marker284/yse-firmware` (release `pool-2026`; зеркала: `https://wlkd.space/dl/dump/`, `https://dmca.cuddles.rs/yandex/`, `https://huggingface.co/datasets/vypivshiy/iot-quasar-dataset`)
 
 ---
 

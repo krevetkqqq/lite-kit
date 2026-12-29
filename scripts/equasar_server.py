@@ -119,33 +119,92 @@ def _guess_platform(name):
     return "yandexstation"
 
 
-MIRROR_URL = os.environ.get("MIRROR_URL", "http://144.76.194.29:62891").rstrip("/")
+CATALOG_URL = os.environ.get(
+    "CATALOG_URL",
+    "https://github.com/Marker284/yse-firmware/releases/download/pool-2026/index.json",
+)
+CATALOG_EXTRA_URL = os.environ.get(
+    "CATALOG_EXTRA_URL",
+    "https://huggingface.co/datasets/vypivshiy/iot-quasar-dataset/resolve/main/catalog.json",
+)
+MIRROR_URL = os.environ.get("MIRROR_URL", "").rstrip("/")
 _PLAT_CACHE = {}
 
 
+def _fetch_json(url, timeout=8):
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            return json.load(r)
+    except Exception:
+        # python.org на macOS без установленных сертов — берём системный бандл
+        ctx = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+        with urllib.request.urlopen(url, timeout=timeout, context=ctx) as r:
+            return json.load(r)
+
+
+def _catalog_platform(version, url):
+    raw = _fetch_json(url)
+    if isinstance(raw, dict):
+        for key, x in raw.items():
+            if isinstance(x, dict) and x.get("version") == version:
+                return x.get("platform") or key
+    elif isinstance(raw, list):
+        for x in raw:
+            if isinstance(x, dict) and x.get("version") == version and x.get("platform"):
+                return x.get("platform")
+    return None
+
+
 def mirror_platform(version):
-    """К какой платформе на зеркале относится эта версия (для «просто zip» без папки)."""
+    """К какой платформе относится эта версия (для «просто zip» без папки).
+
+    Сначала firmware/catalog.json, затем каталоги (CATALOG_URL: yse-firmware,
+    CATALOG_EXTRA_URL: HF dataset); старое HTML-зеркало (MIRROR_URL) —
+    только если задано.
+    """
     if not version:
         return None
     if version in _PLAT_CACHE:
         return _PLAT_CACHE[version]
     try:
-        import urllib.request
-        root = urllib.request.urlopen(MIRROR_URL + "/", timeout=8).read().decode("utf-8", "replace")
-        import re as _re
-        plats = _re.findall(r'href="([^"/]+)/"', root)
-        for plat in plats:
-            url = "%s/%s/%s/metadata.json" % (MIRROR_URL, plat, version)
-            try:
-                with urllib.request.urlopen(url, timeout=6) as r:
-                    if r.status == 200:
-                        _PLAT_CACHE[version] = plat
-                        print(f"  >>> [OTA] версия {version} на зеркале относится к {plat} <<<")
-                        return plat
-            except Exception:
-                continue
-    except Exception as e:
-        print(f"  !!! [OTA] не смог проверить зеркало для {version}: {e!r}")
+        ov = json.load(open(os.path.join(BASE_DIR, "firmware", "catalog.json"), encoding="utf-8"))
+        for plat, vers in ov.items():
+            if version in vers:
+                _PLAT_CACHE[version] = plat
+                return plat
+    except Exception:
+        pass
+    for idx, url in enumerate((CATALOG_URL, CATALOG_EXTRA_URL)):
+        if not url:
+            continue
+        try:
+            plat = _catalog_platform(version, url)
+            if plat:
+                _PLAT_CACHE[version] = plat
+                print(f"  >>> [OTA] версия {version} из каталога относится к {plat} <<<")
+                return plat
+        except Exception as e:
+            if idx == 0:
+                print(f"  !!! [OTA] не смог проверить каталог для {version}: {e!r}")
+    if MIRROR_URL:
+        try:
+            import urllib.request
+            import re as _re
+            root = urllib.request.urlopen(MIRROR_URL + "/", timeout=8).read().decode("utf-8", "replace")
+            plats = _re.findall(r'href="([^"/]+)/"', root)
+            for plat in plats:
+                url = "%s/%s/%s/metadata.json" % (MIRROR_URL, plat, version)
+                try:
+                    with urllib.request.urlopen(url, timeout=6) as r:
+                        if r.status == 200:
+                            _PLAT_CACHE[version] = plat
+                            print(f"  >>> [OTA] версия {version} на зеркале относится к {plat} <<<")
+                            return plat
+                except Exception:
+                    continue
+        except Exception as e:
+            print(f"  !!! [OTA] не смог проверить зеркало для {version}: {e!r}")
     _PLAT_CACHE[version] = None
     return None
 

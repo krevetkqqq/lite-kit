@@ -1,0 +1,55 @@
+{
+  "cucumber": {
+    "0.369.1.46.4778262955.20261013.160": {
+      "size": 173266432,
+      "crc32": 3103154577,
+      "sha256": "5b7858a7e18130d5ab962566713cbe30ce63f3d09973983fee2752fd960f7dbb",
+      "verified": true,
+      "urls": [
+        "https://quasar.s3.yandex.net/cucumber/ota/user/8e1e25f9-1ff0-45cc-b30f-f920200539a5/0.369.1.46.4778262955.20261013.160.zip",
+        "https://github.com/Marker284/yse-firmware/releases/download/pool-2026/cucumber__0.369.1.46.4778262955.20261013.160.zip"
+      ]
+    }
+  },
+  "yandexmicro": {
+    "0.369.1.46.4778262442.20261013.297": {
+      "size": 66814464,
+      "crc32": 371630625,
+      "sha256": "74d4e8fae375b2ad1757761e01caf6be0209d216328ce1a942dbef38c8f20d11",
+      "verified": true,
+      "urls": [
+        "https://wlkd.space/dl/dump/0.369.1.46.4778262442.20261013.297.zip",
+        "https://quasar.s3.yandex.net/yandexmicro/ota/user/770338e8-a517-4642-a442-d26be2632873/0.369.1.46.4778262442.20261013.297.zip",
+        "https://cdnriqbxswemmatxzibl.svc.cdn.yandex.net/yandexmicro/ota/user/770338e8-a517-4642-a442-d26be2632873/0.369.1.46.4778262442.20261013.297.zip",
+        "https://github.com/Marker284/yse-firmware/releases/download/pool-2026/yandexmicro__0.369.1.46.4778262442.20261013.297.zip"
+      ]
+    }
+  },
+  "yandexmini": {
+    "1.305.4.16.3237824040.20250721": {
+      "size": 56040760,
+      "crc32": 1285311276,
+      "sha256": "d3b5116396ece6c665e59c53a28a65c68e75c7c09939c63a2fb49f881e061ba2",
+      "verified": true,
+      "urls": [
+        "https://cdnriqbxswemmatxzibl.svc.cdn.yandex.net/yandexmini/ota/release/0c7bd167-2fa4-4677-bb29-3748c21d985d/1.305.4.16.3237824040.20250721.zip",
+        "https://quasar.s3.yandex.net/yandexmini/ota/release/0c7bd167-2fa4-4677-bb29-3748c21d985d/1.305.4.16.3237824040.20250721.zip",
+        "https://github.com/Marker284/yse-firmware/releases/download/pool-2026/yandexmini__1.305.4.16.3237824040.20250721.zip"
+      ]
+    }
+  },
+  "yandexmini_2": {
+    "0.369.1.46.4778262943.20261013.299": {
+      "size": 67796480,
+      "crc32": 1524631406,
+      "sha256": "192aa9842c77257c4955c9a02cea837f91217d25206d2368815700280ab3c8c3",
+      "verified": true,
+      "urls": [
+        "https://dmca.cuddles.rs/yandex/mini2/0.369.1.46.4778262943.20261013.299.zip",
+        "https://cdnriqbxswemmatxzibl.svc.cdn.yandex.net/yandexmini_2/ota/user/7ce77cd8-0dba-45ab-8938-b751dc2d1988/0.369.1.46.4778262943.20261013.299.zip",
+        "https://quasar.s3.yandex.net/yandexmini_2/ota/user/7ce77cd8-0dba-45ab-8938-b751dc2d1988/0.369.1.46.4778262943.20261013.299.zip",
+        "https://github.com/Marker284/yse-firmware/releases/download/pool-2026/yandexmini_2__0.369.1.46.4778262943.20261013.299.zip"
+      ]
+    }
+  }
+}
