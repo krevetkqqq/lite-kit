@@ -4,6 +4,8 @@
 Поднимает DNS + HTTPS, в ответ на `/get_sync_info` отдаёт
 `adbd.remoteActivation=true`, и колонка включает `:5555`.
 
+Чат сообщества — [Yandex Station Extended (YSE)](https://t.me/hackalice) в Telegram.
+
 Все три платформы равнозначны — выбирай свою:
 
 | | Windows | Linux | macOS |
@@ -354,6 +356,7 @@ firmware/<platform>/                   прошивка (<версия>.zip) + m
 
 ## Сторонние проекты
 
+- **Telegram-чат Yandex Station Extended (YSE)**: https://t.me/hackalice
 - **eQuasar** (исходный вектор): https://git.gay/iwakura/eQuasar
 - **babybreakfix**: https://github.com/qwikly3/babybreakfix
 - **YAM**: https://github.com/nyakokitsu/yam
